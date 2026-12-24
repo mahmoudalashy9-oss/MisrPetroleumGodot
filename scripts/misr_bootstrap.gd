@@ -188,7 +188,7 @@ func _load_model_or_placeholder(model_name: String, pos: Vector3, yaw_deg: float
 	add_child(root)
 
 	for ext in [".glb", ".fbx", ".gltf"]:
-		var path := "res://models/" + model_name + ext
+		var path: String = "res://models/" + model_name + ext
 		if ResourceLoader.exists(path):
 			var packed = ResourceLoader.load(path)
 			if packed is PackedScene:
