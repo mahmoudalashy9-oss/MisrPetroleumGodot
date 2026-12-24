@@ -89,7 +89,7 @@ func try_refill_tank(fuel_key: String) -> String:
 	return msg
 
 func add_cash(amount: float, reason: String) -> void:
-	var exact := round(amount * 100.0) / 100.0
+	var exact: float = round(amount * 100.0) / 100.0
 	cash = round((cash + exact) * 100.0) / 100.0
 	announce("+%.2f ج.م • %s" % [exact, reason], false)
 	state_changed.emit()
